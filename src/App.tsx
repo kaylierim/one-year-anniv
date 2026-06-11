@@ -1,14 +1,9 @@
-import { Routes, Route } from "react-router-dom";
-import Home from "./components/Home";
-import Start from "./components/Start";
+import Game from "./components/Game";
 
 function App() {
   return (
     <div>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/start" element={<Start />} />
-      </Routes>
+      <Game />
     </div>
   );
 }

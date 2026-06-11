@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import type { Variants } from "framer-motion";
 import cover from "../assets/cover.jpg";
 import pixelHeart from "../assets/pixel-heart.png";
-import { Link } from "react-router-dom";
 
 const container: Variants = {
   hidden: { opacity: 0 },
@@ -23,7 +22,7 @@ const item: Variants = {
   },
 };
 
-export default function Home() {
+export default function Home({ onStart }: { onStart: () => void }) {
   return (
     <motion.div
       className="flex flex-col justify-center items-center min-h-screen"
@@ -80,9 +79,12 @@ export default function Home() {
           </motion.p>
         </motion.div>
       </div>
-      <Link to="/start" className="bg-[#0d6f79] px-8 py-2 rounded-4xl">
-        <h1>Start</h1>
-      </Link>
+      <motion.button
+        className="bg-[#0d6f79] px-8 py-2 rounded-4xl cursor-pointer"
+        onClick={onStart}
+      >
+        Start
+      </motion.button>
       <motion.img
         src={pixelHeart}
         className="absolute bottom-1/4 left-8"
