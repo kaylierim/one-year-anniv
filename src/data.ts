@@ -4,8 +4,9 @@ import card3 from "../src/assets/cards/sleepy.jpeg";
 import card4 from "../src/assets/cards/cute-laundry.png";
 import card5 from "../src/assets/cards/sleepy2.png";
 import card6 from "../src/assets/cards/glasses.png";
-import card7 from "../src/assets/cards/stand.png";
-import card8 from "../src/assets/cards/what.png";
+import card7 from "../src/assets/cards/huh.png";
+import card8 from "../src/assets/cards/stand.png";
+import card9 from "../src/assets/cards/what.png";
 export type Difficulty = "Easy" | "Medium" | "Final";
 
 type Phase = "cover" | "playing" | "victory";
@@ -13,11 +14,17 @@ type Phase = "cover" | "playing" | "victory";
 export interface GameState {
   phase: Phase;
   difficulty: Difficulty;
-  solved: string[]; // ids solved in the CURRENT difficulty (replaces `index`)
+  solved: string[];
   collected: Card[];
+  justCollected: Card | null;
+  cheer: Difficulty | null;
 }
 
-export type Action = { type: "START" } | { type: "SOLVE"; question: Question }; // carries WHICH question, since many are on screen
+export type Action =
+  | { type: "START" }
+  | { type: "SOLVE"; question: Question }
+  | { type: "CLEAR_REVEAL" }
+  | { type: "ADVANCE" };
 
 export const order: Difficulty[] = ["Easy", "Medium", "Final"];
 
@@ -74,32 +81,38 @@ export const QUESTIONS: Record<Difficulty, Question[]> = {
       answer: "Korean",
       card: { id: "c5", image: card5, caption: "Nothing fts <3" },
     },
+    {
+      id: "restaurant",
+      prompt: "What is my favorite restaurant?",
+      answer: "BCD",
+      card: { id: "c6", image: card6, caption: "CUTIEEEEE" },
+    },
   ],
   Medium: [
     {
       id: "jacob",
       prompt: "How old is Jacob?",
       answer: "17",
-      card: { id: "c6", image: card6, caption: "CUTIEEEEE" },
+      card: { id: "c7", image: card7, caption: "Holy posture" },
     },
     {
       id: "korean",
       prompt: "What is my Korean name (romantized)?",
       answer: "sora",
-      card: { id: "c7", image: card7, caption: "What is even happening" },
+      card: { id: "c8", image: card8, caption: "Fire angle" },
     },
     {
       id: "firstDateDate",
       prompt: "When did we have our first date? (MM/DD/YYYY)",
       answer: "04/12/2025",
-      card: { id: "c8", image: card8, caption: "???" },
+      card: { id: "c9", image: card9, caption: "???" },
     },
   ],
   Final: [
     {
       id: "final",
-      prompt: "What month did I say I love you?",
-      answer: "November 2025",
+      prompt: "What month did I say I love you? (MM/YYYY)",
+      answer: "11/2025",
     },
   ],
 };

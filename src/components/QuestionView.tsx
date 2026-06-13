@@ -37,7 +37,7 @@ export default function QuestionView({
     return (
       <motion.div layout className="rounded-2xl border p-6 text-center">
         <p className="opacity-60 line-through">{question.prompt}</p>
-        <p className="mt-2">Collected!</p>
+        <p className="mt-2 text-2xl">Collected!</p>
       </motion.div>
     );
   }

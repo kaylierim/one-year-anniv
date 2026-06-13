@@ -25,7 +25,7 @@ const item: Variants = {
 export default function Home({ onStart }: { onStart: () => void }) {
   return (
     <motion.div
-      className="flex flex-col justify-center items-center min-h-screen"
+      className="flex flex-col justify-center items-center"
       variants={container}
       initial="hidden"
       animate="visible"
@@ -61,8 +61,7 @@ export default function Home({ onStart }: { onStart: () => void }) {
             Legos?: Obsessed
           </motion.p>
           <motion.p className="text-3xl" variants={item}>
-            Cooking: Asked if he could put the pasta in when the water was still
-            simmering
+            Cooking: Bossam
           </motion.p>
           <motion.p className="text-3xl" variants={item}>
             Sweetness: Sweetheart

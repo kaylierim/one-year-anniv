@@ -14,15 +14,19 @@ export default function QuestionBoard({
   onSolve: (q: Question) => void;
 }) {
   return (
-    <div>
-      <motion.h1 className="text-5xl flex justify-center mb-6">
-        {difficulty}
+    <div className="flex flex-col items-center mb-18">
+      <motion.h1 className="text-5xl flex justify-center mb-8">
+        {`Difficulty: ${difficulty}`}
       </motion.h1>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -20 }}
-        className="grid grid-cols-2 gap-2"
+        className={
+          difficulty === "Final"
+            ? "flex justify-center"
+            : "grid grid-cols-2 gap-4"
+        }
       >
         {questions.map((q) => (
           <QuestionView
